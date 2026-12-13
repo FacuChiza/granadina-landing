@@ -36,14 +36,14 @@
   };
 
   const COLORS: Color[] = [
-    { id: "granada", name: "rojo granada", hex: "#B9533E" },
-    { id: "terra", name: "terracota", hex: "#C2724A" },
-    { id: "naranja", name: "naranja", hex: "#E39A62" },
-    { id: "durazno", name: "durazno", hex: "#F0C3A0" },
-    { id: "oro", name: "dorado", hex: "#D8AE6A" },
-    { id: "rosa", name: "rosa", hex: "#E3A89A" },
-    { id: "crema", name: "crema", hex: "#F4E4D2" },
-    { id: "negro", name: "negro", hex: "#3A2A22" },
+    { id: "granada", name: "rojo granada", hex: "#B3261E" },
+    { id: "terra", name: "terracota", hex: "#C05424" },
+    { id: "naranja", name: "naranja", hex: "#E8762C" },
+    { id: "durazno", name: "durazno", hex: "#FCB86E" },
+    { id: "oro", name: "dorado", hex: "#E3A93A" },
+    { id: "rosa", name: "rosa", hex: "#EC8F86" },
+    { id: "crema", name: "crema", hex: "#F4E7D6" },
+    { id: "negro", name: "negro", hex: "#241A16" },
   ];
   const PRINTS: { id: Print; name: string; msg: string }[] = [
     { id: "lisa", name: "Lisa", msg: "liso" },
@@ -55,17 +55,17 @@
     {
       id: "abanico", name: "Abanico", one: "un abanico", title: "Abanicos",
       text: "El accesorio del verano. Fresca y divina en la playa, en la previa o en el viaje de egresadas.",
-      def: { c: "naranja", e: "cebra", t: true },
+      def: { c: "naranja", e: "lisa", t: true },
     },
     {
       id: "bikini", name: "Bikini", one: "un bikini", title: "Bikinis custom",
       text: "Intervenidas a mano con tachas doradas y una mezcla boho-western que no pasa desapercibida.",
-      def: { c: "terra", e: "lisa", t: true },
+      def: { c: "negro", e: "lisa", t: true },
     },
     {
       id: "llavero", name: "Llavero", one: "un llavero", title: "Llaveros",
       text: "Estrellitas de tela estampada para las llaves, la mochila o la cartera. El regalo perfecto.",
-      def: { c: "durazno", e: "lunares", t: true },
+      def: { c: "granada", e: "cebra", t: false },
     },
   ];
 
@@ -120,11 +120,11 @@
         <path d="${sector(o.cx, o.cy, o.r * 0.86, o.r, half)}" fill="${o.rim}"/>
         <path d="${sector(o.cx, o.cy, 0, o.r * 0.3, half)}" fill="${shade(o.a, -0.4)}"/>
         <line x1="${o.cx}" y1="${o.cy}" x2="${f(ex)}" y2="${f(ey)}" stroke="${shade(fill, -0.32)}" stroke-width="1.6" opacity=".7"/>
-        ${o.dots ? `<circle cx="${o.cx}" cy="${f(o.cy - o.r * 0.93)}" r="${f(o.r * 0.022)}" fill="#C9A066"/>` : ""}
+        ${o.dots ? `<circle cx="${o.cx}" cy="${f(o.cy - o.r * 0.93)}" r="${f(o.r * 0.022)}" fill="#D9A440"/>` : ""}
       </g>`;
     }
     const k = o.r / 270;
-    s += `<circle cx="${o.cx}" cy="${o.cy}" r="${f(9 * k)}" fill="#C9A066" stroke="${shade(o.a, -0.4)}" stroke-width="${f(2 * k)}"/>`;
+    s += `<circle cx="${o.cx}" cy="${o.cy}" r="${f(9 * k)}" fill="#D9A440" stroke="${shade(o.a, -0.4)}" stroke-width="${f(2 * k)}"/>`;
     return s;
   };
 
@@ -145,8 +145,8 @@
     const R = rng(seed);
     const inner = r * 0.85;
     const mem = [0, 1, 2, 3, 4, 5].map((k) => k * 60 + 20 + (R() - 0.5) * 18);
-    let s = crown(cx, cy - r - r * 0.24, r * 0.42, "#9A4B35");
-    s += `<circle cx="${cx}" cy="${cy}" r="${r}" fill="#C76A4C"/>
+    let s = crown(cx, cy - r - r * 0.24, r * 0.42, "#8A1A16");
+    s += `<circle cx="${cx}" cy="${cy}" r="${r}" fill="#B3261E"/>
       <circle cx="${cx}" cy="${cy}" r="${f(inner)}" fill="#FBEDE0"/>`;
     s += mem.map((a) => {
       const [x, y] = pt(cx, cy, a, inner * 0.98);
@@ -174,7 +174,7 @@
     s += seeds;
     s += `<circle cx="${cx}" cy="${cy}" r="${f(r * 0.07)}" fill="#F3DCC8"/>
       <path d="M${f(cx - r * 0.78)} ${f(cy - r * 0.5)}A${r} ${r} 0 0 1 ${f(cx - r * 0.2)} ${f(cy - r * 0.97)}" stroke="#FFFFFF5A" stroke-width="${f(r * 0.05)}" fill="none" stroke-linecap="round"/>
-      <path d="M${f(cx + r * 0.72)} ${f(cy + r * 0.66)}A${r} ${r} 0 0 1 ${f(cx - r * 0.1)} ${f(cy + r * 0.99)}" stroke="#7A3A2A55" stroke-width="${f(r * 0.04)}" fill="none" stroke-linecap="round"/>`;
+      <path d="M${f(cx + r * 0.72)} ${f(cy + r * 0.66)}A${r} ${r} 0 0 1 ${f(cx - r * 0.1)} ${f(cy + r * 0.99)}" stroke="#5A100C66" stroke-width="${f(r * 0.04)}" fill="none" stroke-linecap="round"/>`;
     return s;
   };
 
@@ -195,7 +195,7 @@
     const bot = "M86 262C160 254 240 254 314 262C306 292 270 312 238 326C222 334 214 350 212 366H188C186 350 178 334 162 326C130 312 94 292 86 262Z";
     const fillP = (d: string): string => `<path d="${d}" fill="${col}"/>${print !== "lisa" ? `<path d="${d}" fill="url(#${pid})"/>` : ""}`;
     const studs = (pts: [number, number][]): string =>
-      gold ? pts.map(([x, y]) => `<circle cx="${x}" cy="${y}" r="5.4" fill="#C9A066"/><circle cx="${x - 1.6}" cy="${y - 1.8}" r="1.6" fill="#FFF6D8"/>`).join("") : "";
+      gold ? pts.map(([x, y]) => `<circle cx="${x}" cy="${y}" r="5.4" fill="#D9A440"/><circle cx="${x - 1.6}" cy="${y - 1.8}" r="1.6" fill="#FFF6D8"/>`).join("") : "";
     const along = (x0: number, y0: number, x1: number, y1: number, n: number): [number, number][] =>
       Array.from({ length: n }, (_, i) => [Math.round(x0 + ((x1 - x0) * (i + 0.5)) / n), Math.round(y0 + ((y1 - y0) * (i + 0.5)) / n)]);
     return `<defs>${pattern(pid, print, col)}</defs>
@@ -205,7 +205,7 @@
       ${fillP(cupL)}${fillP(cupR)}
       <path d="M150 92C140 140 130 180 124 211" stroke="${lt}" stroke-width="2" stroke-dasharray="4 5" fill="none" opacity=".7"/>
       <path d="M250 92C260 140 270 180 276 211" stroke="${lt}" stroke-width="2" stroke-dasharray="4 5" fill="none" opacity=".7"/>
-      <path d="M194 204C197 198 203 198 206 204" stroke="#C9A066" stroke-width="7" fill="none" stroke-linecap="round"/>
+      <path d="M194 204C197 198 203 198 206 204" stroke="#D9A440" stroke-width="7" fill="none" stroke-linecap="round"/>
       <path d="M86 262C60 258 40 262 22 274M314 262C340 258 360 262 378 274" stroke="${dk}" stroke-width="5" fill="none" stroke-linecap="round"/>
       <path d="M22 274l-4 26M22 274l16 20M378 274l4 26M378 274l-16 20" stroke="${dk}" stroke-width="4" stroke-linecap="round"/>
       ${fillP(bot)}
@@ -225,7 +225,7 @@
   const llavero = (pre: string, col: string, print: Print, gold: boolean): string => {
     const pid = `${pre}-p`;
     const d = starPath(200, 240, 132, 64);
-    const ring = gold ? "#C9A066" : "#B9B2AA";
+    const ring = gold ? "#D9A440" : "#B9B2AA";
     return `<defs>${pattern(pid, print, col)}</defs>
       <circle cx="200" cy="58" r="34" fill="none" stroke="${ring}" stroke-width="10"/>
       <path d="M200 92v24" stroke="${ring}" stroke-width="8" stroke-linecap="round"/>
@@ -233,13 +233,13 @@
       ${print !== "lisa" ? `<path d="${d}" fill="url(#${pid})" stroke="url(#${pid})" stroke-width="34" stroke-linejoin="round"/>` : ""}
       <path d="${starPath(200, 240, 132, 64)}" fill="none" stroke="${shade(col, isDark(col) ? 0.5 : -0.3)}" stroke-width="3" stroke-dasharray="6 7" stroke-linejoin="round" opacity=".75"/>
       <path d="M140 200C150 176 166 164 184 158" stroke="#FFFFFF66" stroke-width="9" fill="none" stroke-linecap="round"/>
-      ${gold ? `<circle cx="200" cy="240" r="14" fill="#C9A066"/><circle cx="196" cy="236" r="4" fill="#FFF6D8"/>` : ""}`;
+      ${gold ? `<circle cx="200" cy="240" r="14" fill="#D9A440"/><circle cx="196" cy="236" r="4" fill="#FFF6D8"/>` : ""}`;
   };
 
   const productSVG = (cfg: Cfg, pre: string): string => {
     const col = colorOf(cfg.c).hex;
     if (cfg.p === "abanico")
-      return fan({ pre, cx: 200, cy: 296, r: 176, span: 72, n: 11, a: shade(col, -0.18), b: col, print: cfg.e, alt: false, rim: cfg.t ? "#D8AE6A" : shade(col, 0.45), dots: cfg.t, anim: false });
+      return fan({ pre, cx: 200, cy: 296, r: 176, span: 72, n: 11, a: shade(col, -0.18), b: col, print: cfg.e, alt: false, rim: cfg.t ? "#E3A93A" : shade(col, 0.45), dots: cfg.t, anim: false });
     if (cfg.p === "bikini") return bikini(pre, col, cfg.e, cfg.t);
     return llavero(pre, col, cfg.e, cfg.t);
   };
