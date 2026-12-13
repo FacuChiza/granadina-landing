@@ -392,6 +392,25 @@
   ];
   $("#faq").innerHTML = FAQ.map((x, i) => `<details id="faq-${i}"><summary>${x.q}</summary><p>${x.a}</p></details>`).join("");
 
+
+  // ---------- historias de clientas ----------
+  const stories = $("#stories");
+  const stPrev = $<HTMLButtonElement>("#stPrev");
+  const stNext = $<HTMLButtonElement>("#stNext");
+  const step = (): number => {
+    const first = stories.querySelector("li");
+    return first ? first.getBoundingClientRect().width + 20 : 280;
+  };
+  const syncArrows = (): void => {
+    stPrev.disabled = stories.scrollLeft < 8;
+    stNext.disabled = stories.scrollLeft + stories.clientWidth >= stories.scrollWidth - 8;
+  };
+  stPrev.addEventListener("click", () => stories.scrollBy({ left: -step() * 2 }));
+  stNext.addEventListener("click", () => stories.scrollBy({ left: step() * 2 }));
+  stories.addEventListener("scroll", syncArrows, { passive: true });
+  addEventListener("resize", syncArrows);
+  syncArrows();
+
   // ---------- interacción ----------
   const nav = $("#nav");
   let ticking = false;

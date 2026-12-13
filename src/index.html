@@ -136,14 +136,27 @@ legend{padding:0;margin-bottom:12px;font-size:14px;font-weight:700;color:var(--s
 .steps span{font-size:16px;color:var(--soft)}
 
 #ustedes{background:var(--tint)}
-.quotes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2.4vw,28px);margin-top:clamp(32px,5vw,56px);align-items:stretch}
-.quotes figure{margin:0;border-radius:24px;overflow:hidden;aspect-ratio:3/4}
-.quotes figure img{width:100%;height:100%;object-fit:cover}
-.quotes .qs{display:grid;gap:clamp(16px,2.4vw,28px);align-content:center}
-@media(max-width:800px){.quotes{grid-template-columns:repeat(2,minmax(0,1fr))}.quotes .qs{grid-column:1/-1;grid-row:1}}
-blockquote{margin:0;padding:clamp(28px,4vw,48px);border-radius:24px;background:var(--bg)}
-blockquote p{font:400 clamp(28px,2.7vw,40px)/1.1 var(--disp);color:var(--red)}
-blockquote cite{display:block;margin-top:14px;font-size:14px;font-style:normal;color:var(--soft)}
+.stories-nav{display:flex;justify-content:space-between;align-items:end;gap:16px;margin-top:clamp(28px,4vw,48px)}
+.arrows{display:flex;gap:8px}
+.arr{width:44px;height:44px;border-radius:50%;border:1.5px solid var(--red);background:transparent;color:var(--red);font:600 18px/1 var(--sans);cursor:pointer;transition:background .2s,color .2s}
+.arr:hover{background:var(--red);color:var(--onred)}
+.arr:disabled{opacity:.3;cursor:default;background:transparent;color:var(--red)}
+.stories{--gut:max(5vw,16px,calc((100vw - 1180px)/2));list-style:none;margin:18px calc(-1*var(--gut)) 0;padding:4px var(--gut) 12px;display:flex;gap:clamp(12px,1.6vw,20px);overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:var(--gut);scrollbar-width:none;overscroll-behavior-x:contain;scroll-behavior:smooth}
+.stories::-webkit-scrollbar{display:none}
+.stories:focus-visible{outline:2px solid var(--red);outline-offset:4px}
+.stories li{flex:0 0 clamp(200px,22vw,270px);scroll-snap-align:start}
+.stories figure{margin:0}
+.stories img{width:100%;height:auto;aspect-ratio:9/16;object-fit:cover;border-radius:20px;background:var(--line);box-shadow:0 1px 0 var(--line);transition:transform .3s}
+.stories li:nth-child(odd) img{transform:rotate(-1.2deg)}
+.stories li:nth-child(even) img{transform:rotate(1.2deg) translateY(10px)}
+.stories li:hover img{transform:none}
+.stories figcaption{margin-top:18px;font-size:14px;color:var(--soft)}
+.pack{display:grid;grid-template-columns:1.2fr repeat(3,minmax(0,1fr));gap:clamp(14px,2vw,24px);align-items:center;margin-top:clamp(48px,7vw,88px)}
+.pack h3{font:400 clamp(28px,3vw,40px)/1.05 var(--disp);color:var(--red);margin:8px 0 12px}
+.pack figure{margin:0;border-radius:20px;overflow:hidden;aspect-ratio:4/5}
+.pack figure img{width:100%;height:100%;display:block;object-fit:cover}
+@media(max-width:800px){.pack{grid-template-columns:repeat(3,minmax(0,1fr))}.pack-txt{grid-column:1/-1}.stories li{flex-basis:62vw}}
+@media(prefers-reduced-motion:reduce){.stories{scroll-behavior:auto}.stories img{transition:none}}
 #ustedes .row{margin-top:32px}
 
 .eg{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(28px,5vw,72px);align-items:center}
@@ -298,14 +311,31 @@ details p{padding:0 0 20px;color:var(--soft);max-width:70ch}
 <section id="ustedes" class="band">
   <div class="wrap">
     <h2 class="rv">ustedes</h2>
-    <p class="lead rv" style="margin-top:16px">Las Granadinas ya están en la playa, en el cerro y en la previa. ¿Vos ya sos parte?</p>
-    <div class="quotes">
-      <figure class="rv"><img src="fotos/playa-abanico-azul.jpg" alt="Clienta en la playa con un abanico Granadina estampado" width="750" height="1000" loading="lazy"></figure>
-      <div class="qs">
-        <blockquote class="rv"><p>“es hermosooo”</p><cite>Clienta, en Instagram</cite></blockquote>
-        <blockquote class="rv"><p>“qué hermosa”</p><cite>Clienta, en Instagram</cite></blockquote>
+    <p class="lead rv" style="margin-top:16px">Las Granadinas ya están en la playa, en los shows y en la previa. Esto es lo que nos mandan.</p>
+    <div class="stories-nav rv" aria-hidden="false">
+      <p class="kick">Historias reales, tal cual nos las mandan</p>
+      <div class="arrows">
+        <button type="button" class="arr" id="stPrev" aria-label="Historias anteriores">&larr;</button>
+        <button type="button" class="arr" id="stNext" aria-label="Más historias">&rarr;</button>
       </div>
-      <figure class="rv"><img src="fotos/abanico-rojo-calle.jpg" alt="Abanico rojo de Granadina en una calle de Merlo" width="750" height="1000" loading="lazy"></figure>
+    </div>
+    <ul class="stories" id="stories" tabindex="0" aria-label="Historias de clientas">
+        <li><figure><img src="fotos/ustedes/mensajes.jpg" alt="Mensajes de clientas a Martu agradeciendo sus abanicos" width="540" height="960" loading="lazy"><figcaption>Mensajes que nos llegan</figcaption></figure></li>
+        <li><figure><img src="fotos/ustedes/zavalapau-playa.jpg" alt="Clienta en la playa con un abanico Granadina azul" width="540" height="960" loading="lazy"><figcaption>@zavalapau_ en la playa</figcaption></figure></li>
+        <li><figure><img src="fotos/ustedes/cande-cerveza.jpg" alt="Abanico Granadina abierto sobre una mesa de bar" width="540" height="960" loading="lazy"><figcaption>@_cande.caceress en la previa</figcaption></figure></li>
+        <li><figure><img src="fotos/ustedes/kalipso-show.jpg" alt="Abanico Granadina en un estadio lleno durante un show" width="540" height="960" loading="lazy"><figcaption>En el show de Kalipso</figcaption></figure></li>
+        <li><figure><img src="fotos/ustedes/zavalapau-cristo.jpg" alt="Clienta con su abanico Granadina frente al Cristo Redentor" width="540" height="960" loading="lazy"><figcaption>@zavalapau_ de viaje</figcaption></figure></li>
+        <li><figure><img src="fotos/ustedes/zavalapau-paquete.jpg" alt="Pedido de Granadina recién llegado, envuelto en papel madera" width="540" height="960" loading="lazy"><figcaption>Recién llegado</figcaption></figure></li>
+    </ul>
+    <div class="pack">
+      <div class="pack-txt rv">
+        <p class="kick">Así te llega</p>
+        <h3>Envuelto a mano, con amor</h3>
+        <p class="lead">Papel madera, hilo de yute y un corazón de Granadina. Cada pedido sale de Merlo listo para regalar, o para regalarte.</p>
+      </div>
+      <figure class="rv"><img src="fotos/ustedes/paquetes-dos.jpg" alt="Dos pedidos envueltos en papel madera con la leyenda Con amor Granadina" width="600" height="750" loading="lazy"></figure>
+      <figure class="rv"><img src="fotos/ustedes/paquete-auto.jpg" alt="Pedido envuelto con hilo de yute y stickers de corazón" width="600" height="750" loading="lazy"></figure>
+      <figure class="rv"><img src="fotos/ustedes/paquete-sobre.jpg" alt="Sobre de papel madera con un corazón rojo, listo para enviar" width="600" height="750" loading="lazy"></figure>
     </div>
     <div class="row"><a class="btn ghost" href="https://www.instagram.com/granadina.fan/" target="_blank" rel="noopener">Ver sus fotos en Instagram</a></div>
   </div>
