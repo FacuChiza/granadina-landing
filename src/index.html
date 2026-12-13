@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Granadina, hecho a mano</title>
+<meta name="claude:search" content="Landing page de una marca de accesorios hechos a mano: abanicos, bikinis custom y llaveros. Diseño minimalista en crema y rojo granada, con una granada abierta ilustrada, un configurador para armar tu pieza y copiar el pedido, cuenta regresiva al verano y preguntas frecuentes.">
+<meta name="description" content="Abanicos, bikinis custom y llaveros hechos a mano en Merlo, San Luis. Cada pieza 100% única, a pedido, con envíos a todo el país.">
+<meta name="theme-color" content="#FAF4EA">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=Shrikhand&display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme:light dark;
+  --red:light-dark(#A51C30,#E8606F);
+  --bg:light-dark(#FAF4EA,#170708);
+  --ink:light-dark(#2A0A0E,#F6E9DA);
+  --soft:light-dark(#6B4A44,#C9AFA4);
+  --tint:light-dark(#F2E3D6,#25100F);
+  --line:light-dark(#E6D5C3,#3A1A1A);
+  --disp:"Shrikhand",Georgia,serif;
+  --sans:"Archivo",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.6 var(--sans);overflow-x:clip;-webkit-font-smoothing:antialiased}
+img,svg{max-width:100%;display:block}
+a{color:inherit}
+h1,h2,h3{margin:0;font-weight:400;line-height:1.05}
+h2{font:400 clamp(36px,4.6vw,56px)/1.05 var(--disp);color:var(--red)}
+p{margin:0}
+.band{padding-block:clamp(64px,9vw,128px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px));position:relative}
+.wrap{max-width:1180px;margin-inline:auto}
+.lead{font-size:clamp(17px,1.5vw,19px);max-width:52ch;color:var(--soft)}
+.small{font-size:14px;color:var(--soft)}
+:focus-visible{outline:2px solid var(--red);outline-offset:3px;border-radius:6px}
+hr{border:0;border-top:1px solid var(--line);margin:0 max(5vw,16px)}
+@media(min-width:1290px){hr{margin-inline:auto}}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.5em;min-height:50px;padding:.8em 1.5em;border-radius:999px;border:1.5px solid var(--red);background:var(--red);color:var(--bg);font:700 16px/1 var(--sans);text-decoration:none;white-space:nowrap;cursor:pointer;transition:transform .2s,background .2s,color .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn.ghost{background:transparent;color:var(--red)}
+.btn.ghost:hover{background:var(--red);color:var(--bg)}
+
+nav{position:fixed;inset:0 0 auto 0;z-index:50;display:flex;align-items:center;gap:20px;padding:14px max(5vw,16px);transition:background .3s,box-shadow .3s}
+nav.on{background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:0 1px 0 var(--line)}
+nav .logo{font:400 24px/1 var(--disp);color:var(--red);text-decoration:none}
+nav ul{display:flex;gap:28px;list-style:none;margin:0 auto;padding:0}
+nav ul a{text-decoration:none;font-size:15px;color:var(--soft);padding:12px 0;transition:color .2s}
+nav ul a:hover{color:var(--ink)}
+nav .btn{min-height:42px;font-size:14px;padding:.6em 1.1em}
+@media(max-width:860px){nav ul{display:none}nav .btn{margin-left:auto}}
+
+#hero{padding-top:clamp(110px,13vw,160px)}
+#hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:center}
+#hero h1{font:400 clamp(64px,9vw,128px)/.92 var(--disp);color:var(--red);letter-spacing:-.01em}
+#hero .sub{margin:28px 0 36px;font-size:clamp(18px,1.6vw,20px);max-width:36ch;color:var(--soft)}
+#hero .ctas{display:flex;flex-wrap:wrap;gap:12px}
+#hero .facts{display:flex;flex-wrap:wrap;gap:8px 28px;margin:40px 0 0;padding:0;list-style:none;font-size:15px;color:var(--soft)}
+#hero .facts li::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--red);margin-right:10px;vertical-align:middle}
+#art{position:relative;width:100%;max-width:560px;aspect-ratio:1;justify-self:center}
+#art::before{content:"";position:absolute;inset:6%;border-radius:50%;background:var(--tint)}
+#art svg{position:relative;width:100%;height:100%;overflow:visible}
+@media(max-width:860px){#hero .wrap{grid-template-columns:minmax(0,1fr)}#art{max-width:440px}}
+
+.in{animation:in .9s cubic-bezier(.2,.8,.2,1) both}
+.in2{animation-delay:.12s}.in3{animation-delay:.24s}.in4{animation-delay:.36s}
+.fruit{transform-box:view-box;transform-origin:300px 320px;animation:fruit 1.2s cubic-bezier(.2,.9,.3,1) .2s both}
+@keyframes in{from{opacity:0;transform:translateY(18px)}}
+@keyframes fruit{from{opacity:0;transform:scale(.9) rotate(-8deg)}}
+@keyframes slide{to{transform:translateX(-50%)}}
+
+#strip{border-block:1px solid var(--line);overflow:hidden;white-space:nowrap;padding:18px 0;color:var(--red)}
+#strip div{display:inline-flex;animation:slide 50s linear infinite}
+#strip span{font:700 15px/1 var(--sans);font-stretch:75%;text-transform:uppercase;letter-spacing:.08em;padding-right:3em}
+
+.head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px 48px;align-items:end;margin-bottom:clamp(36px,5vw,60px)}
+@media(max-width:860px){.head{grid-template-columns:minmax(0,1fr)}}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2.4vw,32px)}
+@media(max-width:900px){.grid3{grid-template-columns:minmax(0,1fr)}}
+.prod{display:flex;flex-direction:column;gap:16px}
+.prod .stage{aspect-ratio:1;border-radius:24px;background:var(--tint);display:grid;place-items:center;overflow:hidden}
+.prod .stage svg{width:72%;height:auto;transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.prod:hover .stage svg{transform:scale(1.05) rotate(-2deg)}
+.prod h3{font:700 22px/1.2 var(--sans);color:var(--ink)}
+.prod p{color:var(--soft);font-size:16px}
+.prod a{align-self:flex-start;font-weight:700;color:var(--red);text-decoration:none;padding:10px 0;border-bottom:1.5px solid currentColor}
+
+#arma{background:var(--red);color:var(--bg)}
+#arma h2{color:var(--bg)}
+#arma .lead,#arma .small{color:color-mix(in srgb,var(--bg) 78%,var(--red))}
+.cfg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:start}
+@media(max-width:900px){.cfg{grid-template-columns:minmax(0,1fr)}}
+#prev{aspect-ratio:1;border-radius:24px;background:var(--bg);display:grid;place-items:center}
+@media(min-width:901px){#prev{position:sticky;top:96px}}
+#prev svg{width:70%}
+#prev .pv{transition:opacity .25s,transform .35s cubic-bezier(.2,1.2,.4,1);transform-box:view-box;transform-origin:center}
+#prev .pv.swap{opacity:0;transform:scale(.94)}
+.ctl{display:flex;flex-direction:column;gap:28px}
+fieldset{border:0;margin:0;padding:0}
+legend{padding:0;margin-bottom:12px;font-size:14px;font-weight:700;opacity:.85}
+.seg{display:flex;flex-wrap:wrap;gap:8px}
+.seg button{min-height:44px;padding:0 18px;border-radius:999px;border:1.5px solid color-mix(in srgb,var(--bg) 45%,transparent);background:transparent;color:var(--bg);font:600 15px/1 var(--sans);cursor:pointer;transition:background .2s,color .2s,border-color .2s}
+.seg button:hover{border-color:var(--bg)}
+.seg button[aria-pressed=true]{background:var(--bg);color:var(--red);border-color:var(--bg)}
+.sw{display:flex;flex-wrap:wrap;gap:12px}
+.sw button{width:44px;height:44px;border-radius:50%;border:2px solid color-mix(in srgb,var(--bg) 40%,transparent);background:var(--c);cursor:pointer;transition:box-shadow .2s}
+.sw button[aria-pressed=true]{box-shadow:0 0 0 3px var(--red),0 0 0 5px var(--bg)}
+.swl{margin-top:10px;font-size:14px;opacity:.85}
+.tog{display:flex;align-items:center;gap:12px;cursor:pointer;min-height:44px;font-weight:600}
+.tog input{appearance:none;-webkit-appearance:none;width:52px;height:30px;border-radius:999px;border:1.5px solid color-mix(in srgb,var(--bg) 50%,transparent);position:relative;cursor:pointer;margin:0;flex:none;transition:background .2s}
+.tog input::after{content:"";position:absolute;top:3px;left:3px;width:21px;height:21px;border-radius:50%;background:var(--bg);transition:transform .25s}
+.tog input:checked{background:color-mix(in srgb,var(--bg) 30%,transparent)}
+.tog input:checked::after{transform:translateX(22px)}
+.msg{border-radius:18px;background:var(--bg);color:var(--ink);padding:16px 18px}
+.msg b{display:block;font-size:13px;color:var(--red);margin-bottom:6px}
+#msgt{width:100%;border:0;background:none;color:inherit;font:inherit;font-size:16px;line-height:1.5;resize:none;padding:0;min-height:4.5em}
+#msgt:focus-visible{outline:none}
+.msg:focus-within{box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--ink)}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+#arma .btn{background:var(--bg);color:var(--red);border-color:var(--bg)}
+#arma .btn.ghost{background:transparent;color:var(--bg)}
+#arma .btn.ghost:hover{background:var(--bg);color:var(--red)}
+#copied{font-weight:600;opacity:0;transition:opacity .3s}
+#copied.on{opacity:1}
+
+.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(20px,3vw,40px)}
+@media(max-width:900px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.steps{grid-template-columns:minmax(0,1fr)}}
+.steps li{padding-top:20px;border-top:1.5px solid var(--red)}
+.steps svg{width:28px;height:28px;color:var(--red);margin-bottom:14px}
+.steps b{display:block;font-size:18px;margin-bottom:6px}
+.steps span{font-size:16px;color:var(--soft)}
+
+#ustedes{background:var(--tint)}
+.quotes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(16px,3vw,32px);margin-top:clamp(32px,5vw,56px)}
+@media(max-width:700px){.quotes{grid-template-columns:minmax(0,1fr)}}
+blockquote{margin:0;padding:clamp(28px,4vw,48px);border-radius:24px;background:var(--bg)}
+blockquote p{font:400 clamp(30px,4vw,48px)/1.1 var(--disp);color:var(--red)}
+blockquote cite{display:block;margin-top:14px;font-size:14px;font-style:normal;color:var(--soft)}
+#ustedes .row{margin-top:32px}
+
+.eg{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(28px,5vw,72px);align-items:center}
+@media(max-width:900px){.eg{grid-template-columns:minmax(0,1fr)}}
+.eg .lead{margin:20px 0 30px}
+.kick{font-size:15px;font-weight:700;color:var(--red)}
+.cd{border-radius:24px;border:1.5px solid var(--line);padding:clamp(24px,3.5vw,40px)}
+.cdn{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:16px 0 14px;text-align:center}
+.cdn b{display:block;font:400 clamp(36px,4.4vw,56px)/1 var(--disp);color:var(--red);font-variant-numeric:tabular-nums}
+.cdn span{font-size:14px;color:var(--soft)}
+
+.env{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:center}
+@media(max-width:900px){.env{grid-template-columns:minmax(0,1fr)}}
+.env .lead{margin-top:18px}
+.route{width:100%;height:auto;color:var(--ink)}
+.faq{margin-top:clamp(48px,7vw,88px);border-top:1px solid var(--line)}
+details{border-bottom:1px solid var(--line)}
+summary{list-style:none;display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:64px;padding:16px 0;cursor:pointer;font-weight:600;font-size:18px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";flex:none;color:var(--red);font:400 26px/1 var(--sans);transition:transform .3s}
+details[open] summary::after{transform:rotate(45deg)}
+details p{padding:0 0 20px;color:var(--soft);max-width:70ch}
+
+#cierre{text-align:center}
+#cierre h2{font-size:clamp(44px,7vw,96px)}
+#cierre .lead{margin:20px auto 32px}
+#cierre .row{justify-content:center}
+.foot{background:var(--red);color:var(--bg);padding:48px max(5vw,16px) 32px}
+.foot .wrap{display:flex;flex-wrap:wrap;gap:24px 48px;justify-content:space-between;align-items:end}
+.foot .big{font:400 clamp(48px,8vw,104px)/.95 var(--disp)}
+.foot ul{list-style:none;margin:0;padding:0;display:grid;gap:6px;font-size:16px}
+.foot a{text-decoration:none;font-weight:700}
+.foot a:hover{text-decoration:underline;text-underline-offset:4px}
+.foot small{display:block;width:100%;margin-top:12px;padding-top:16px;border-top:1px solid color-mix(in srgb,var(--bg) 30%,transparent);font-size:13px;opacity:.8}
+
+@supports (animation-timeline:view()){
+  @media (prefers-reduced-motion:no-preference){
+    .rv{animation:rv linear both;animation-timeline:view();animation-range:entry 0% entry 45%}
+    @keyframes rv{from{opacity:.2;transform:translateY(28px)}}
+  }
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  html{scroll-behavior:auto}
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <radialGradient id="gSeed" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#F07A88"/><stop offset=".4" stop-color="#C42238"/><stop offset="1" stop-color="#7A1020"/></radialGradient>
+    <symbol id="star" viewBox="-10 -10 20 20"><path d="M0-10C1-3 3-1 10 0 3 1 1 3 0 10-1 3-3 1-10 0-3-1-1-3 0-10Z" fill="currentColor"/></symbol>
+  </defs>
+</svg>
+
+<nav id="nav">
+  <a class="logo" href="#hero">Granadina</a>
+  <ul>
+    <li><a href="#coleccion">Colección</a></li>
+    <li><a href="#arma">Armá el tuyo</a></li>
+    <li><a href="#proceso">Cómo se hace</a></li>
+    <li><a href="#egre">Egresadas</a></li>
+    <li><a href="#envios">Envíos</a></li>
+  </ul>
+  <a class="btn" href="https://ig.me/m/granadina.fan" target="_blank" rel="noopener">Pedí el tuyo</a>
+</nav>
+
+<header id="hero" class="band">
+  <div class="wrap">
+    <div>
+      <h1 class="in">más es<br>MÁS++</h1>
+      <p class="sub in in2">Abanicos, bikinis custom y llaveros hechos a mano en Merlo, San Luis. Cada pieza es única y se hace a pedido, para vos.</p>
+      <div class="ctas in in3">
+        <a class="btn" href="https://ig.me/m/granadina.fan" target="_blank" rel="noopener">Pedí el tuyo</a>
+        <a class="btn ghost" href="#arma">Armalo a tu gusto</a>
+      </div>
+      <ul class="facts in in4">
+        <li>100% únicas</li>
+        <li>Hechas a pedido</li>
+        <li>Envíos a todo el país</li>
+      </ul>
+    </div>
+    <div id="art">
+      <svg id="heroSvg" viewBox="0 0 600 600" role="img" aria-label="Una granada abierta"></svg>
+    </div>
+  </div>
+</header>
+
+<div id="strip" aria-hidden="true"><div id="stripIn"></div></div>
+
+<section id="coleccion" class="band">
+  <div class="wrap">
+    <div class="head rv">
+      <h2>La colección</h2>
+      <p class="lead">Un detalle distinto para salir de lo de siempre. Todo se hace a pedido: vos elegís colores y estampa.</p>
+    </div>
+    <div class="grid3" id="prods"></div>
+  </div>
+</section>
+
+<section id="arma" class="band">
+  <div class="wrap">
+    <div class="head rv">
+      <h2>Armá el tuyo</h2>
+      <p class="lead">Elegí color y estampa, mirá cómo queda y mandanos el mensajito con tu pedido listo.</p>
+    </div>
+    <div class="cfg">
+      <div id="prev">
+        <svg id="pvSvg" viewBox="0 0 400 400" role="img" aria-label="Vista previa de tu pieza"><g class="pv" id="pvG"></g></svg>
+      </div>
+      <div class="ctl">
+        <fieldset>
+          <legend>¿Qué querés?</legend>
+          <div class="seg" id="cP"></div>
+        </fieldset>
+        <fieldset>
+          <legend>Color</legend>
+          <div class="sw" id="cC"></div>
+          <p class="swl" id="cCl"></p>
+        </fieldset>
+        <fieldset>
+          <legend>Estampa</legend>
+          <div class="seg" id="cE"></div>
+        </fieldset>
+        <label class="tog" for="cT"><input type="checkbox" id="cT"> <span>Con detalles dorados</span></label>
+        <div class="msg">
+          <b>Tu mensajito</b>
+          <textarea id="msgt" rows="3" aria-label="Mensaje para pedir tu pieza"></textarea>
+        </div>
+        <div class="row">
+          <button class="btn" id="copy" type="button">Copiar mensaje</button>
+          <a class="btn ghost" href="https://ig.me/m/granadina.fan" target="_blank" rel="noopener">Abrir Instagram</a>
+          <span id="copied" role="status"></span>
+        </div>
+        <p class="small">Lo pegás en el chat de @granadina.fan y te respondemos con precio y tiempos. Las combinaciones son orientativas: confirmá por mensajito qué telas hay.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="proceso" class="band">
+  <div class="wrap">
+    <div class="head rv">
+      <h2>Así nace cada pieza</h2>
+      <p class="lead">Lo artesanal no se esconde. Cada abanico, bikini y llavero pasa por las manos de Martu, de principio a fin.</p>
+    </div>
+    <ol class="steps" id="steps"></ol>
+  </div>
+</section>
+
+<section id="ustedes" class="band">
+  <div class="wrap">
+    <h2 class="rv">ustedes</h2>
+    <p class="lead rv" style="margin-top:16px">Las Granadinas ya están en la playa, en el cerro y en la previa. ¿Vos ya sos parte?</p>
+    <div class="quotes">
+      <blockquote class="rv"><p>“es hermosooo”</p><cite>Clienta, en Instagram</cite></blockquote>
+      <blockquote class="rv"><p>“qué hermosa”</p><cite>Clienta, en Instagram</cite></blockquote>
+    </div>
+    <div class="row"><a class="btn ghost" href="https://www.instagram.com/granadina.fan/" target="_blank" rel="noopener">Ver sus fotos en Instagram</a></div>
+  </div>
+</section>
+
+<section id="egre" class="band">
+  <div class="wrap eg">
+    <div>
+      <p class="kick">Egresadas y grupos de amigas</p>
+      <h2 style="margin-top:10px">Que todo el grupo salga igual de divino</h2>
+      <p class="lead">Armamos pedidos para toda la promo o para el viaje con tus amigas. Elijan juntas y pedí la promo grupal por mensajito.</p>
+      <a class="btn" href="https://ig.me/m/granadina.fan" target="_blank" rel="noopener">Consultar promo grupal</a>
+    </div>
+    <div class="cd rv">
+      <p style="font-weight:700">Cada vez menos para el verano</p>
+      <div class="cdn" id="cdn">
+        <div><b id="cdD">0</b><span>días</span></div>
+        <div><b id="cdH">0</b><span>horas</span></div>
+        <div><b id="cdM">0</b><span>min</span></div>
+        <div><b id="cdS">0</b><span>seg</span></div>
+      </div>
+      <p class="small" id="cdNote">Hasta el 21 de diciembre. Pedí con tiempo, que todo se hace a mano.</p>
+    </div>
+  </div>
+</section>
+
+<hr class="wrap">
+
+<section id="envios" class="band">
+  <div class="wrap">
+    <div class="env">
+      <div>
+        <h2 class="rv">De Merlo a donde estés</h2>
+        <p class="lead rv">Hacemos envíos a todo el país. Vos pedís desde tu casa y tu Granadina viaja directo hasta vos.</p>
+      </div>
+      <svg class="route rv" id="routeSvg" viewBox="0 0 560 300" role="img" aria-label="Un paquete viaja desde Merlo, San Luis, hasta tu casa"></svg>
+    </div>
+    <div class="faq" id="faq"></div>
+  </div>
+</section>
+
+<section id="cierre" class="band">
+  <div class="wrap">
+    <h2>La solución tiene mucha onda</h2>
+    <p class="lead">Mandanos un mensajito y empezamos a hacer tu pieza. Cada una es 100% única, como vos.</p>
+    <div class="row">
+      <a class="btn" href="https://ig.me/m/granadina.fan" target="_blank" rel="noopener">Mandanos un mensajito</a>
+      <a class="btn ghost" href="https://www.tiktok.com/@granadina.fann" target="_blank" rel="noopener">Seguinos en TikTok</a>
+    </div>
+  </div>
+</section>
+
+<footer class="foot">
+  <div class="wrap">
+    <div>
+      <div class="big">Granadina</div>
+      <p style="margin-top:8px">Hecho a mano en Merlo, San Luis, Argentina.</p>
+    </div>
+    <ul>
+      <li>Instagram: <a href="https://www.instagram.com/granadina.fan/" target="_blank" rel="noopener">@granadina.fan</a></li>
+      <li>TikTok: <a href="https://www.tiktok.com/@granadina.fann" target="_blank" rel="noopener">@granadina.fann</a></li>
+      <li>Envíos a todo el país</li>
+    </ul>
+    <small>#Granadina #BohoStyle #CustomBikini #SummerVibes #verano #abanico</small>
+  </div>
+</footer>
+
+<script>
+/*SCRIPT*/
+</script>
+</body>
+</html>

@@ -1,0 +1,12 @@
+{
+  "name": "granadina-landing",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "build": "tsc && node scripts/build.mjs"
+  },
+  "devDependencies": {
+    "typescript": "6.0.2"
+  }
+}
