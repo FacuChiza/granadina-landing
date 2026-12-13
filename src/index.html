@@ -4,21 +4,23 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Granadina, hecho a mano</title>
-<meta name="claude:search" content="Landing page de una marca de accesorios hechos a mano: abanicos, bikinis custom y llaveros. Diseño minimalista en crema y rojo granada, con una granada abierta ilustrada, un configurador para armar tu pieza y copiar el pedido, cuenta regresiva al verano y preguntas frecuentes.">
+<meta name="claude:search" content="Landing page de una marca de accesorios hechos a mano: abanicos, bikinis custom y llaveros. Diseño minimalista y cálido en crema y naranjas pastel, con una granada abierta ilustrada, un configurador para armar tu pieza y copiar el pedido, cuenta regresiva al verano y preguntas frecuentes.">
 <meta name="description" content="Abanicos, bikinis custom y llaveros hechos a mano en Merlo, San Luis. Cada pieza 100% única, a pedido, con envíos a todo el país.">
-<meta name="theme-color" content="#FAF4EA">
+<meta name="theme-color" content="#FBF6F0">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=Shrikhand&display=swap" rel="stylesheet">
 <style>
 :root{
   color-scheme:light dark;
-  --red:light-dark(#A51C30,#E8606F);
-  --bg:light-dark(#FAF4EA,#170708);
-  --ink:light-dark(#2A0A0E,#F6E9DA);
-  --soft:light-dark(#6B4A44,#C9AFA4);
-  --tint:light-dark(#F2E3D6,#25100F);
-  --line:light-dark(#E6D5C3,#3A1A1A);
+  --red:light-dark(#B0613B,#E5A07A);
+  --bg:light-dark(#FBF6F0,#1B1410);
+  --ink:light-dark(#3A2A22,#F2E6DA);
+  --soft:light-dark(#86695A,#BFA595);
+  --tint:light-dark(#F6E6D8,#271C16);
+  --peach:light-dark(#F1D5BE,#33241B);
+  --line:light-dark(#EBDCCD,#3A2B22);
+  --onred:light-dark(#FFF8F1,#1B1410);
   --disp:"Shrikhand",Georgia,serif;
   --sans:"Archivo",system-ui,-apple-system,"Segoe UI",sans-serif;
 }
@@ -39,10 +41,10 @@ p{margin:0}
 hr{border:0;border-top:1px solid var(--line);margin:0 max(5vw,16px)}
 @media(min-width:1290px){hr{margin-inline:auto}}
 
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:.5em;min-height:50px;padding:.8em 1.5em;border-radius:999px;border:1.5px solid var(--red);background:var(--red);color:var(--bg);font:700 16px/1 var(--sans);text-decoration:none;white-space:nowrap;cursor:pointer;transition:transform .2s,background .2s,color .2s}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.5em;min-height:50px;padding:.8em 1.5em;border-radius:999px;border:1.5px solid var(--red);background:var(--red);color:var(--onred);font:700 16px/1 var(--sans);text-decoration:none;white-space:nowrap;cursor:pointer;transition:transform .2s,background .2s,color .2s}
 .btn:hover{transform:translateY(-2px)}
 .btn.ghost{background:transparent;color:var(--red)}
-.btn.ghost:hover{background:var(--red);color:var(--bg)}
+.btn.ghost:hover{background:var(--red);color:var(--onred)}
 
 nav{position:fixed;inset:0 0 auto 0;z-index:50;display:flex;align-items:center;gap:20px;padding:14px max(5vw,16px);transition:background .3s,box-shadow .3s}
 nav.on{background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:0 1px 0 var(--line)}
@@ -88,9 +90,8 @@ nav .btn{min-height:42px;font-size:14px;padding:.6em 1.1em}
 .prod p{color:var(--soft);font-size:16px}
 .prod a{align-self:flex-start;font-weight:700;color:var(--red);text-decoration:none;padding:10px 0;border-bottom:1.5px solid currentColor}
 
-#arma{background:var(--red);color:var(--bg)}
-#arma h2{color:var(--bg)}
-#arma .lead,#arma .small{color:color-mix(in srgb,var(--bg) 78%,var(--red))}
+#arma{background:var(--peach)}
+#arma .lead{color:var(--soft)}
 .cfg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:start}
 @media(max-width:900px){.cfg{grid-template-columns:minmax(0,1fr)}}
 #prev{aspect-ratio:1;border-radius:24px;background:var(--bg);display:grid;place-items:center}
@@ -100,29 +101,26 @@ nav .btn{min-height:42px;font-size:14px;padding:.6em 1.1em}
 #prev .pv.swap{opacity:0;transform:scale(.94)}
 .ctl{display:flex;flex-direction:column;gap:28px}
 fieldset{border:0;margin:0;padding:0}
-legend{padding:0;margin-bottom:12px;font-size:14px;font-weight:700;opacity:.85}
+legend{padding:0;margin-bottom:12px;font-size:14px;font-weight:700;color:var(--soft)}
 .seg{display:flex;flex-wrap:wrap;gap:8px}
-.seg button{min-height:44px;padding:0 18px;border-radius:999px;border:1.5px solid color-mix(in srgb,var(--bg) 45%,transparent);background:transparent;color:var(--bg);font:600 15px/1 var(--sans);cursor:pointer;transition:background .2s,color .2s,border-color .2s}
-.seg button:hover{border-color:var(--bg)}
-.seg button[aria-pressed=true]{background:var(--bg);color:var(--red);border-color:var(--bg)}
+.seg button{min-height:44px;padding:0 18px;border-radius:999px;border:1.5px solid color-mix(in srgb,var(--ink) 18%,transparent);background:transparent;color:var(--ink);font:600 15px/1 var(--sans);cursor:pointer;transition:background .2s,color .2s,border-color .2s}
+.seg button:hover{border-color:var(--ink)}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .sw{display:flex;flex-wrap:wrap;gap:12px}
-.sw button{width:44px;height:44px;border-radius:50%;border:2px solid color-mix(in srgb,var(--bg) 40%,transparent);background:var(--c);cursor:pointer;transition:box-shadow .2s}
-.sw button[aria-pressed=true]{box-shadow:0 0 0 3px var(--red),0 0 0 5px var(--bg)}
-.swl{margin-top:10px;font-size:14px;opacity:.85}
+.sw button{width:44px;height:44px;border-radius:50%;border:2px solid color-mix(in srgb,var(--ink) 12%,transparent);background:var(--c);cursor:pointer;transition:box-shadow .2s}
+.sw button[aria-pressed=true]{box-shadow:0 0 0 3px var(--peach),0 0 0 5px var(--ink)}
+.swl{margin-top:10px;font-size:14px;color:var(--soft)}
 .tog{display:flex;align-items:center;gap:12px;cursor:pointer;min-height:44px;font-weight:600}
-.tog input{appearance:none;-webkit-appearance:none;width:52px;height:30px;border-radius:999px;border:1.5px solid color-mix(in srgb,var(--bg) 50%,transparent);position:relative;cursor:pointer;margin:0;flex:none;transition:background .2s}
-.tog input::after{content:"";position:absolute;top:3px;left:3px;width:21px;height:21px;border-radius:50%;background:var(--bg);transition:transform .25s}
-.tog input:checked{background:color-mix(in srgb,var(--bg) 30%,transparent)}
-.tog input:checked::after{transform:translateX(22px)}
+.tog input{appearance:none;-webkit-appearance:none;width:52px;height:30px;border-radius:999px;border:1.5px solid color-mix(in srgb,var(--ink) 25%,transparent);position:relative;cursor:pointer;margin:0;flex:none;transition:background .2s}
+.tog input::after{content:"";position:absolute;top:3px;left:3px;width:21px;height:21px;border-radius:50%;background:var(--soft);transition:transform .25s,background .2s}
+.tog input:checked{background:var(--red);border-color:var(--red)}
+.tog input:checked::after{transform:translateX(22px);background:var(--onred)}
 .msg{border-radius:18px;background:var(--bg);color:var(--ink);padding:16px 18px}
 .msg b{display:block;font-size:13px;color:var(--red);margin-bottom:6px}
 #msgt{width:100%;border:0;background:none;color:inherit;font:inherit;font-size:16px;line-height:1.5;resize:none;padding:0;min-height:4.5em}
 #msgt:focus-visible{outline:none}
-.msg:focus-within{box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--ink)}
+.msg:focus-within{box-shadow:0 0 0 2px var(--red)}
 .row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
-#arma .btn{background:var(--bg);color:var(--red);border-color:var(--bg)}
-#arma .btn.ghost{background:transparent;color:var(--bg)}
-#arma .btn.ghost:hover{background:var(--bg);color:var(--red)}
 #copied{font-weight:600;opacity:0;transition:opacity .3s}
 #copied.on{opacity:1}
 
@@ -167,13 +165,13 @@ details p{padding:0 0 20px;color:var(--soft);max-width:70ch}
 #cierre h2{font-size:clamp(44px,7vw,96px)}
 #cierre .lead{margin:20px auto 32px}
 #cierre .row{justify-content:center}
-.foot{background:var(--red);color:var(--bg);padding:48px max(5vw,16px) 32px}
+.foot{background:var(--red);color:var(--onred);padding:48px max(5vw,16px) 32px}
 .foot .wrap{display:flex;flex-wrap:wrap;gap:24px 48px;justify-content:space-between;align-items:end}
 .foot .big{font:400 clamp(48px,8vw,104px)/.95 var(--disp)}
 .foot ul{list-style:none;margin:0;padding:0;display:grid;gap:6px;font-size:16px}
 .foot a{text-decoration:none;font-weight:700}
 .foot a:hover{text-decoration:underline;text-underline-offset:4px}
-.foot small{display:block;width:100%;margin-top:12px;padding-top:16px;border-top:1px solid color-mix(in srgb,var(--bg) 30%,transparent);font-size:13px;opacity:.8}
+.foot small{display:block;width:100%;margin-top:12px;padding-top:16px;border-top:1px solid color-mix(in srgb,var(--onred) 30%,transparent);font-size:13px;opacity:.8}
 
 @supports (animation-timeline:view()){
   @media (prefers-reduced-motion:no-preference){
@@ -190,7 +188,7 @@ details p{padding:0 0 20px;color:var(--soft);max-width:70ch}
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <defs>
-    <radialGradient id="gSeed" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#F07A88"/><stop offset=".4" stop-color="#C42238"/><stop offset="1" stop-color="#7A1020"/></radialGradient>
+    <radialGradient id="gSeed" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#F4B49C"/><stop offset=".45" stop-color="#D4775A"/><stop offset="1" stop-color="#9C4A33"/></radialGradient>
     <symbol id="star" viewBox="-10 -10 20 20"><path d="M0-10C1-3 3-1 10 0 3 1 1 3 0 10-1 3-3 1-10 0-3-1-1-3 0-10Z" fill="currentColor"/></symbol>
   </defs>
 </svg>
