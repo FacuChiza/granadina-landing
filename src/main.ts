@@ -51,19 +51,19 @@
     { id: "estrellas", name: "Estrellitas", msg: "con estrellitas" },
     { id: "lunares", name: "Lunares", msg: "con lunares" },
   ];
-  const PRODS: { id: Prod; name: string; one: string; title: string; text: string; def: Omit<Cfg, "p"> }[] = [
+  const PRODS: { id: Prod; name: string; one: string; title: string; text: string; img: string; alt: string; def: Omit<Cfg, "p"> }[] = [
     {
-      id: "abanico", name: "Abanico", one: "un abanico", title: "Abanicos",
+      id: "abanico", name: "Abanico", one: "un abanico", title: "Abanicos", img: "abanico-tiedye.jpg", alt: "Abanico Granadina naranja con efecto tie-dye",
       text: "El accesorio del verano. Fresca y divina en la playa, en la previa o en el viaje de egresadas.",
       def: { c: "naranja", e: "lisa", t: true },
     },
     {
-      id: "bikini", name: "Bikini", one: "un bikini", title: "Bikinis custom",
+      id: "bikini", name: "Bikini", one: "un bikini", title: "Bikinis custom", img: "bikini-tachas.jpg", alt: "Bikini negro intervenido con tachas doradas",
       text: "Intervenidas a mano con tachas doradas y una mezcla boho-western que no pasa desapercibida.",
       def: { c: "negro", e: "lisa", t: true },
     },
     {
-      id: "llavero", name: "Llavero", one: "un llavero", title: "Llaveros",
+      id: "llavero", name: "Llavero", one: "un llavero", title: "Llaveros", img: "llaveros-estrella.jpg", alt: "Llaveros de estrella en cuero estampado",
       text: "Estrellitas de tela estampada para las llaves, la mochila o la cartera. El regalo perfecto.",
       def: { c: "granada", e: "cebra", t: false },
     },
@@ -246,7 +246,7 @@
 
   $("#prods").innerHTML = PRODS.map((p) => `
     <article class="prod rv">
-      <div class="stage"><svg viewBox="0 0 400 400" role="img" aria-label="${p.title}">${productSVG({ p: p.id, ...p.def }, `c-${p.id}`)}</svg></div>
+      <div class="stage"><img src="fotos/${p.img}" alt="${p.alt}" loading="lazy"></div>
       <h3>${p.title}</h3>
       <p>${p.text}</p>
       <a href="#arma" data-p="${p.id}">Armá el tuyo</a>
